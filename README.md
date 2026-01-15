@@ -1,5 +1,19 @@
 ## SIEM_lab_v1
-A simple SIEM lab for training
+A simple SIEM (Security Information & Event Management) lab for training
+
+**Key features provided by SIEM:**
+Real-Time log investigation
+
+Alerting against abnormal activities
+
+24/7 Monitoring
+
+Data insights and visualization
+
+Ability to investigate past incidents
+
+Protection against latest threats through early detection
+
 
 
 # Part 1: The Theory
@@ -7,9 +21,31 @@ The "pipeline" of a SIEM:
 
 -**Ingestion** (Collection): Logs don't just "appear." They must be shipped. There are two methods:
 
-Agent-based: You install software (like Splunk Universal Forwarder, Wazuh Agent, Auditbeat) on the server. It reads the log files locally and pushes them. Pros: Reliable, buffering if network goes down. Cons: Another agent to manage.
+*Agent-based*: You install software (like Splunk Universal Forwarder, Wazuh Agent, Auditbeat) on the server. It reads the log files locally and pushes them. Pros: Reliable, buffering if network goes down. Cons: Another agent to manage.
 
-Agentless (Syslog/WMI): The device sends logs over the network (usually UDP/514 or TCP/6514) to a collector. Pros: No software to install. Cons: UDP drops packets if the network is busy.
+*Agentless* (Syslog (a widely used protocol to collect data from various systems like web servers,dbs ,etc. in real time to a centralized destination)/WMI): The device sends logs over the network (usually UDP/514 or TCP/6514) to a collector. Pros: No software to install. Cons: UDP drops packets if the network is busy.
+
+*Manual Upload*: Some SIEMs like SPlunk, ELK allow users to upload offline data for quick analysis.
+
+*Port-Forwarding*: Some SIEMs can be configured to listen to a certain port.
+
+Based on log sources:
+
+1) **Host-Centric Log Sources** --> capture events that occered within or related to the host. (Windows Event Logs, Sysmon, Osquery, etc.) Examples:
+
+   A user accessing a file
+
+   A user attempting to authenticate
+
+   PowerShell execution
+2) **Network-Centric Log Sources** --> when host communicates with each other or access the internet to visit a website. (SSH, VPN, HTTPS, FTP, etc.) Examples:
+
+   SSH connection
+
+   A file being accessed via FTP
+
+   Web traffic
+
 
 -**Normalization** (The Translator): This is the most critical concept. Every vendor speaks a different language.
 
@@ -83,6 +119,9 @@ Con: High false positives (maybe Bob just backed up his iPhone).
 
 
 
+
+
+
 # Part 3: Key metrics & terms
 Keep in mind:
 
@@ -95,6 +134,7 @@ Keep in mind:
 4) Tuning --> The ongoing process of adjusting (configuring) rules to lower FP without creating FN. 
 
 5) Aggregation --> Grouping similar logs to save space. " I saw this X error 1.000 times", is better than storaging 1.000 error lines.
+
 
 
 
@@ -125,4 +165,6 @@ Networking: To understand what the logs actually mean (Ports, Protocols).
 
 Query Languages: SPL (Splunk), KQL (Kusto/Microsoft), or Lucene (Elastic) to find data.
 
+Windows --> Event Viewer
 
+Linux --> /var/log/httpd , /cron, /auth.log, /secure, /kern, /apache
